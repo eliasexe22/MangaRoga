@@ -1,0 +1,58 @@
+<ion-content>
+  <div class="perfil-container">
+    
+    <h2>Mi Perfil</h2>
+
+    @if (usuario) {
+      <div class="form-container">
+        
+        <!-- Campo Nombre -->
+        <div class="custom-box">
+          <span class="label-rojo">Nombre</span>
+          <p>{{ usuario.Nombre }}</p>
+        </div>
+
+        <!-- Campo Correo -->
+        <div class="custom-box">
+          <span class="label-rojo">Correo Electrónico</span>
+          <p>{{ usuario.Email }}</p>
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="custom-box">
+          <span class="label-rojo">Contraseña</span>
+          <p>**************</p>
+        </div>
+
+        <!-- Campo Dirección -->
+        <div class="custom-box">
+          <span class="label-rojo">Dirección - Domicilio</span>
+          <p>Jejui 667, Asunción 001013</p>
+        </div>
+
+        <!-- Campo Ciudad -->
+        <div class="custom-box">
+          <span class="label-rojo">Ciudad</span>
+          <p>Asunción</p>
+        </div>
+
+        <!-- Campo Código Postal -->
+        <div class="custom-box">
+          <span class="label-rojo">Código Postal</span>
+          <p>3358</p>
+        </div>
+
+      </div>
+
+      <!-- Botón de Cerrar Sesión -->
+      <ion-button expand="block" class="btn-logout" (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Cerrar Sesión
+      </ion-button>
+
+    } @else {
+      <p style="color: white; text-align: center;">Cargando perfil...</p>
+    }
+
+  </div>
+</ion-content>

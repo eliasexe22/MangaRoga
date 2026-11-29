@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true" class="login-bg">
+  <div class="login-container">
+    
+    <!-- Logo o Título -->
+    <h1 class="logo-text">MangaRóga</h1>
+    <p class="subtitulo">{{ esLogin ? 'Bienvenido de vuelta' : 'Crea tu cuenta' }}</p>
+
+    <!-- Formulario -->
+    <div class="form-box">
+      
+      <!-- Campo Nombre (solo visible al registrarse) -->
+      @if (!esLogin) {
+        <ion-item lines="none" class="custom-input">
+          <ion-input [(ngModel)]="formData.Nombre" placeholder="Nombre completo" type="text"></ion-input>
+        </ion-item>
+      }
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input [(ngModel)]="formData.Email" placeholder="Correo Electrónico" type="email"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input [(ngModel)]="formData.Password" placeholder="Contraseña" type="password"></ion-input>
+      </ion-item>
+
+      <!-- Botón Principal -->
+      <ion-button expand="block" class="btn-principal" (click)="enviarFormulario()">
+        {{ esLogin ? 'INICIAR SESIÓN' : 'REGISTRARSE' }}
+      </ion-button>
+
+      <!-- Botón para cambiar de modo -->
+      <p class="toggle-text" (click)="toggleModo()">
+        {{ esLogin ? '¿No tienes cuenta? Regístrate aquí' : '¿Ya tienes cuenta? Inicia sesión' }}
+      </p>
+
+    </div>
+  </div>
+</ion-content>

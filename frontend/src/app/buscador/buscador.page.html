@@ -1,0 +1,56 @@
+
+
+<ion-content>
+  <div class="lista-container">
+    <h2>Búsqueda de Manga</h2>
+
+    <!-- Formulario de búsqueda -->
+    <div class="filtros-box">
+      <ion-item lines="none" class="custom-input">
+        <ion-input [(ngModel)]="filtros.titulo" placeholder="Título" type="text"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input [(ngModel)]="filtros.autor" placeholder="Autor" type="text"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-input [(ngModel)]="filtros.genero" placeholder="Género" type="text"></ion-input>
+      </ion-item>
+
+      <p class="precio-label">Precio entre:</p>
+      <div class="precio-row">
+        <ion-item lines="none" class="custom-input mitad">
+          <ion-input [(ngModel)]="filtros.precioMin" placeholder="Min" type="number"></ion-input>
+        </ion-item>
+        <span class="separador">a</span>
+        <ion-item lines="none" class="custom-input mitad">
+          <ion-input [(ngModel)]="filtros.precioMax" placeholder="Max" type="number"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" class="btn-buscar" (click)="buscar()">
+        Buscar
+      </ion-button>
+    </div>
+
+    <!-- Resultados -->
+    @if (buscado) {
+      <h3 style="color: white; text-align: center; margin-top: 20px;">Resultados:</h3>
+      
+      @for (manga of mangas; track manga.MangaID) {
+        <div class="manga-card" (click)="verDetalle(manga.MangaID)">
+          <img [src]="manga.PortadaURL" alt="Portada" class="portada" (error)="manga.PortadaURL = 'assets/icon/favicon.png'">
+          <div class="info">
+            <h3>{{ manga.Titulo }}</h3>
+            <p class="autor">Autor: {{ manga.Autor.Nombre }}</p>
+            <p class="tomo">Tomo N° {{ manga.Tomo }}</p>
+            <p class="precio">{{ formatearPrecio(manga.Precio) }}</p>
+          </div>
+        </div>
+      } @empty {
+        <p style="color: gray; text-align: center;">No se encontraron mangas con esos filtros.</p>
+      }
+    }
+  </div>
+</ion-content>

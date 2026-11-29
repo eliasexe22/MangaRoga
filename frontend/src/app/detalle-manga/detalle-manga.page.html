@@ -1,0 +1,46 @@
+
+
+<ion-content >
+  
+  <!-- Si el manga ya cargó, mostramos los datos -->
+  @if (manga) {
+    <div class="detalle-container">
+      
+      <!-- Portada Grande -->
+      <img [src]="manga.PortadaURL" alt="Portada" class="portada-grande">
+
+      <!-- Título y Datos -->
+      <h1 class="titulo">{{ manga.Titulo }}</h1>
+      <p class="info-texto"><span class="etiqueta">Autor:</span> {{ manga.Autor.Nombre }}</p>
+      <p class="info-texto"><span class="etiqueta">Género:</span> {{ manga.Genero.Nombre }}</p>
+      <p class="info-texto"><span class="etiqueta">Tomo:</span> N° {{ manga.Tomo }}</p>
+      <p class="info-texto"><span class="etiqueta">Stock:</span> {{ manga.Stock }} disponibles</p>
+
+      <!-- Sinopsis -->
+      <div class="sinopsis-box">
+        <h3>Sinopsis</h3>
+        <p>{{ manga.Sinopsis }}</p>
+      </div>
+
+       <!-- Precio y Botón -->
+      <div class="footer-compra">
+        <h2 class="precio">{{ formatearPrecio(manga.Precio) }}</h2>
+        
+        <!-- Si hay stock, muestra el botón normal -->
+        <ion-button expand="block" class="btn-carrito" *ngIf="manga.Stock > 0" (click)="agregarAlCarrito()">
+          <ion-icon name="cart-outline" slot="start"></ion-icon>
+          Añadir al Carrito
+        </ion-button>
+
+        <!-- Si NO hay stock, muestra un botón deshabilitado -->
+        <ion-button expand="block" class="btn-carrito" *ngIf="manga.Stock === 0" disabled="true" color="medium">
+          AGOTADO
+        </ion-button>
+      </div>
+
+    </div>
+  } @else {
+    <p style="color: white; text-align: center; margin-top: 30px;">Cargando detalles del manga...</p>
+  }
+
+</ion-content>

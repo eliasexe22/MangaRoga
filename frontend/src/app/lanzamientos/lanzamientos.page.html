@@ -1,0 +1,23 @@
+
+<ion-content>
+  <div class="lista-container">
+    <h2>Nuevos Lanzamientos</h2>
+    
+    @for (manga of mangas; track manga.MangaID) {
+      <div class="manga-card" (click)="verDetalle(manga.MangaID)">
+        <img [src]="manga.PortadaURL" alt="Portada" class="portada" (error)="manga.PortadaURL = 'assets/icon/favicon.png'">
+        
+        <div class="info">
+          <h3>{{ manga.Titulo }}</h3>
+          <p class="autor">Tomo N° {{ manga.Tomo }}</p>
+          <p class="precio">{{ formatearPrecio(manga.Precio) }}</p>
+        </div>
+      </div>
+
+      
+    } @empty {
+      <p style="color: gray; text-align: center;">No hay lanzamientos próximos.</p>
+    }
+
+  </div>
+</ion-content>

@@ -1,0 +1,53 @@
+/* ===== CSS base de Ionic (OBLIGATORIO: sin esto no se ve el header, tabs ni páginas) ===== */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ===== Estilos globales de MangaRóga ===== */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+:root {
+  --manga-bg: #0a0a0a;
+  --manga-red: #e63946;
+  --manga-blue: #457b9d;
+}
+
+body {
+  background-color: var(--manga-bg);
+}
+
+.manga-header {
+  background: linear-gradient(to right, var(--manga-red), var(--manga-blue));
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.toast-verde {
+  --background: #005227;
+  --color: #ffffff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.toast-error {
+  --background: #d32f2f;
+  --color: white;
+  font-weight: bold;
+}

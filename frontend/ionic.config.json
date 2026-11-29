@@ -1,0 +1,7 @@
+{
+  "name": "mangaRogaApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

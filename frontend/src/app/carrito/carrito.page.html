@@ -1,0 +1,42 @@
+
+
+<ion-content>
+  <div class="lista-container">
+    <h2>Mi Carrito</h2>
+
+    @if (carrito && carrito.CarritoDetalles.length > 0) {
+      
+      @for (item of carrito.CarritoDetalles; track item.CarritoDetalleID) {
+        <div class="carrito-item">
+          <img [src]="item.Manga.PortadaURL" class="portada-pequena">
+          
+          <div class="detalles">
+            <h3>{{ item.Manga.Titulo }}</h3>
+            <p>Cantidad: {{ item.Cantidad }}</p>
+            <p class="precio">{{ formatearPrecio(item.PrecioUnitario * item.Cantidad) }}</p>
+          </div>
+
+          <!-- Botón de eliminar -->
+          <ion-button fill="clear" color="danger" (click)="eliminarItem(item.CarritoDetalleID)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      }
+
+      <div class="footer-carrito">
+        <h2>Total: <span class="total-rojo">{{ formatearPrecio(total) }}</span></h2>
+        <ion-button expand="block" class="btn-checkout" (click)="irAlCheckout()">
+          Confirmar Pedido
+        </ion-button>
+      </div>
+
+    } @else {
+      <div class="carrito-vacio">
+        <ion-icon name="cart-outline" size="large"></ion-icon>
+        <p>Tu carrito está vacío</p>
+      </div>
+    }
+
+  </div>
+</ion-content>
